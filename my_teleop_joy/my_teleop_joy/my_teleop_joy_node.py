@@ -9,6 +9,15 @@ class MyTeleopJoyNode(Node):
     def __init__(self):
         super().__init__('my_teleop_joy_node')
 
+        # Paramètres : modifiables au lancement avec --ros-args -p nom:=valeur
+        self.declare_parameter('cmd_vel_topic', '/cmd_vel')
+        self.declare_parameter('scale_linear', 0.2)    # m/s, stick à fond
+        self.declare_parameter('scale_angular', 1.0)   # rad/s, stick à fond
+
+        topic = self.get_parameter('cmd_vel_topic').value
+        self.scale_linear = self.get_parameter('scale_linear').value
+        self.scale_angular = self.get_parameter('scale_angular').value
+
         self.joy_sub = self.create_subscription(
             Joy,
             '/joy',
@@ -16,20 +25,16 @@ class MyTeleopJoyNode(Node):
             10
         )
 
-        self.cmd_pub = self.create_publisher(
-            Twist,
-            '/turtle1/cmd_vel',
-            10
-        )
+        self.cmd_pub = self.create_publisher(Twist, topic, 10)
 
-        self.get_logger().info('Teleoperation joystick started')
+        self.get_logger().info(f'Teleoperation joystick started, publie sur {topic}')
 
     def joy_callback(self, msg):
         cmd = Twist()
 
         if len(msg.axes) >= 2:
-            cmd.linear.x = float(msg.axes[1]) * 2.0
-            cmd.angular.z = float(msg.axes[0]) * 2.0
+            cmd.linear.x = float(msg.axes[1]) * self.scale_linear
+            cmd.angular.z = float(msg.axes[0]) * self.scale_angular
 
         self.cmd_pub.publish(cmd)
 
