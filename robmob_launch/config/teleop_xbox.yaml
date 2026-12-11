@@ -1,0 +1,29 @@
+/**:
+  ros__parameters:
+
+    # Bouton obligatoire pour autoriser le déplacement
+    require_enable_button: true
+    enable_button: 2
+
+    # Mode turbo
+    enable_turbo_button: 5
+
+    # Vitesse linéaire : joystick gauche vertical
+    axis_linear:
+      x: 1
+
+    scale_linear:
+      x: 0.2
+
+    scale_linear_turbo:
+      x: 0.4
+
+    # Vitesse angulaire : joystick gauche horizontal
+    axis_angular:
+      yaw: 0
+
+    scale_angular:
+      yaw: 0.8
+
+    scale_angular_turbo:
+      yaw: 1.2
